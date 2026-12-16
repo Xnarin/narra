@@ -243,15 +243,23 @@ approval_workflow 3.4 사례, 같은 입력 3회 반복(2026-12-11).
 
 ## 10. 재현 방법 (약 4분)
 
+저장소: **https://github.com/Xnarin/narra** (공개, `main`)
+
 ```
-pip install -r requirements.txt
-copy .env.example .env      # GEMINI_API_KEY 입력 (LangSmith는 선택)
-python -m narra demo        # http://127.0.0.1:8765
+git clone https://github.com/Xnarin/narra.git
+cd narra
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt    # macOS/Linux: .venv/bin/pip
+copy .env.example .env                           # macOS/Linux: cp. GEMINI_API_KEY 입력 (LangSmith는 선택)
+.venv\Scripts\python -m narra demo               # http://127.0.0.1:8765
 ```
 
-1. 첫 화면 '내 서랍' → 왼쪽 '저녁 검토함'에서 카드 승인·거절
+Python 3.11 이상(deepagents 요구 조건, 3.14에서 시험함). `demo`는 저장소에 든 예시 서랍(`sample_data/demo.db`)을 새로 복사해 연다. 화면만 볼 때는 모델 호출이 없고, 찾아오기·묻기·이어 붙이기에서만 API 키를 쓴다.
+
+1. 첫 화면 '내 서랍' → 왼쪽 '저녁 검토함'에서 카드 승인·거절(원문과 다른 문장은 '이 문장 빼기')
 2. 세 번째 장(Operis 906행)에서 '더 읽고 고친 판단' 확인
 3. 묻기에 "가장 어려웠던 문제와 해결 과정은?" → '서랍에 근거가 없는 것'의 [원본 기록에서 찾아보기]
-4. 판정 기록에서 침묵·보류 확인
+4. 판정 기록에서 침묵·보류 확인(왼쪽 위 톱니바퀴 → 설정 → 판정 기록 보기)
+5. 이어 붙이기: approval_workflow '사용자·역할 분리' 카드를 승인한 뒤 `python -m narra run --session sample_data/sessions/fc18b704-30ea-4ad9-93cf-f46aeba9ae00.jsonl --project approval_workflow --db narra_demo.db` (약 3분). 3번보다 뒤에 한다
 
 예시 데이터는 마스킹한 실제 세션 3개(approval_workflow 1330행, FinPilot 2620행, Operis 1810행)다. 직접 기록으로 돌리려면 `python -m narra run --dir <프로젝트 폴더>`.
