@@ -1,0 +1,15 @@
+# 비밀값
+.env
+# 원본 세션 사본(마스킹 안 됨) — 절대 올리지 않는다. 공개용은 sample_data/
+data/raw/
+# 개인 서랍과 실행 중 생기는 DB
+narra.db
+narra_demo.db
+*.db-wal
+*.db-shm
+.venv/
+__pycache__/
+sample_data/build.log
+.impeccable/
+
+data/

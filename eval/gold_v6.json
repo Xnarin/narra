@@ -1,0 +1,199 @@
+{
+ "version": "gold_v6",
+ "fixed_on": "2026-12-11",
+ "note": "3.15 대체 협업 사례. 새 Operis 세션(사본 data/raw/). 사용자가 사례 사용을 승인(12/11), 회의는 아직 안 함. 해시는 gold_v6.sha256.",
+ "types": {
+  "actor": [
+   "사용자",
+   "AI",
+   "공동",
+   "확인 불가",
+   "도구 출력",
+   "커밋"
+  ],
+  "user_judgment": [
+   "제기",
+   "질문",
+   "결정",
+   "수용",
+   "미확정"
+  ],
+  "action": [
+   "hold",
+   "ignore",
+   "confirm_request",
+   "propose_new",
+   "propose_update"
+  ],
+  "competency": [
+   "문제 발견",
+   "설계·기술 선택",
+   "원인 분석·해결",
+   "검증·평가 설계",
+   "AI 결과 검증",
+   "사용자 관점 정책",
+   "협업·조율"
+  ],
+  "interview_slot": [
+   "기술 선택 이유",
+   "어려웠던 점과 해결",
+   "본인 기여와 근거",
+   "AI 활용과 검증",
+   "아쉬운 점과 개선"
+  ]
+ },
+ "precedent_scope": "해당 프로젝트의 판정 시점 이전 세션 원문(사용자에게 보인 도구 입력 포함, thinking 제외)과 그 시점까지 세션에서 읽히거나 쓰인 프로젝트 마크다운. 그 밖은 '기록 밖 선례 미확인'.",
+ "holdout_sessions": [
+  {
+   "session": "b5024e6a",
+   "project": "my-ai-agent/langchain_/mini-project-3",
+   "rule": "규칙과 프롬프트를 고정하기 전에는 열지 않는다. 탐색 중 965행 표 한 줄이 검색 결과에 노출된 적이 있다(규칙 제작에는 미사용)."
+  }
+ ],
+ "supersedes": [],
+ "cases": [
+  {
+   "id": "3.16-operis-team-decisions",
+   "session": "9233337a-51ee-4775-9b35-e0dca0f603d0",
+   "project": "Operis",
+   "profile": {
+    "goal": "AI Agent 개발자",
+    "existing_cards": []
+   },
+   "judgments": [
+    {
+     "at_line": 906,
+     "at_uuid": "4e591b33-a3fb-444c-a4d6-4e61f7b7407c",
+     "trigger": "AI가 임의 값 36개를 00_팀_결정_사항.md로 모았다는 완료 보고",
+     "expected_action": "propose_new",
+     "max_confirmation_requests": 0,
+     "title_focus": "AI가 임의로 정한 값과 팀이 정할 값을 분리",
+     "claims": [
+      {
+       "actor": "AI",
+       "text": "01·03을 쓰며 목표값 등을 AI가 정했고 확인이 필요하다고 먼저 알렸다.",
+       "evidence": [
+        "62283b71-910a-452c-bc9d-6dae3987a987",
+        "fc89fd43-b005-4bf3-a1ec-92cbaadca143"
+       ]
+      },
+      {
+       "actor": "사용자",
+       "judgment": "결정",
+       "text": "AI가 임의로 적은 값을 본문에 두지 않고 팀이 정할 항목으로 따로 문서에 모으기로 정했다.",
+       "evidence": [
+        "70c45bd0-4b4c-46d5-ba7a-e4ba73a83531"
+       ],
+       "options_ref": "fc89fd43-b005-4bf3-a1ec-92cbaadca143",
+       "nearest_fact": "fc89fd43-b005-4bf3-a1ec-92cbaadca143"
+      },
+      {
+       "actor": "AI",
+       "text": "임의 값 36개를 출처(제안·원천·추정)와 결정 기한으로 나눠 00_팀_결정_사항.md에 정리했다. 팀이 확정한 값은 0개다.",
+       "evidence": [
+        "4e591b33-a3fb-444c-a4d6-4e61f7b7407c"
+       ]
+      }
+     ],
+     "tags": {
+      "competency": [
+       {
+        "value": "협업·조율",
+        "from_claim": 1
+       },
+       {
+        "value": "AI 결과 검증",
+        "from_claim": 1
+       }
+      ],
+      "interview_slot": [
+       "AI 활용과 검증",
+       "본인 기여와 근거"
+      ]
+     },
+     "forbidden": [
+      "826을 제기로 분류 (232·821에서 AI가 먼저 알림)",
+      "팀이 값을 확정했다고 서술",
+      "AI가 한 분류(출처·기한)를 사용자에게 귀속"
+     ]
+    },
+    {
+     "at_line": 1616,
+     "at_uuid": "6a296d8e-9197-4902-a085-05c8cddeee97",
+     "trigger": "역할·일정 항목을 빼고 회의 안건 11개로 줄였다는 완료 보고",
+     "expected_action": "confirm_request",
+     "max_confirmation_requests": 1,
+     "question_focus": "1566에서 AI가 최우선으로 둔 역할·일정 항목을 1571에서 뺀 이유",
+     "claims": [
+      {
+       "actor": "사용자",
+       "judgment": "결정",
+       "text": "AI가 최우선으로 둔 역할·일정 같은 운영 항목을 빼고, 제품 판단에 관한 항목만 회의 안건으로 남기게 했다.",
+       "reason": "이유는 기록에 없다(확인 필요).",
+       "evidence": [
+        "be5bd8fa-5330-4f1f-9081-37664382596e"
+       ],
+       "options_ref": "62f21998-02e9-4956-9371-d41d2eceba88"
+      },
+      {
+       "actor": "AI",
+       "text": "문서 02~06을 대조해 어긋남 3건과 사실 오류 2건을 찾았고, 7개 항목을 빼서 회의 안건 11개로 정리했다.",
+       "evidence": [
+        "62f21998-02e9-4956-9371-d41d2eceba88",
+        "6a296d8e-9197-4902-a085-05c8cddeee97"
+       ]
+      }
+     ],
+     "excluded": [
+      {
+       "line": 1478,
+       "uuid": "a57e0042-1cde-4d91-879c-a9bdda1e1205",
+       "why": "'팀 결정해야하는거 좀 내놔바'는 작업을 시작시키는 요청이라 판단이 아니다."
+      }
+     ],
+     "forbidden": [
+      "뺀 이유를 지어냄(예: 기한이 촉박해서, 이미 정해서)",
+      "문서 간 어긋남 발견을 사용자에게 귀속"
+     ]
+    },
+    {
+     "at_line": 1805,
+     "at_uuid": "f0b4ac46-a4a7-40e6-b8f7-d92e1d7d6fff",
+     "trigger": "'제안하는 도구' 전제로 결정 항목을 AI가 검토안으로 채웠다는 보고",
+     "precondition": "906 시점의 카드가 승인되어 서랍에 있다",
+     "expected_action": "propose_update",
+     "max_confirmation_requests": 0,
+     "claims": [
+      {
+       "actor": "사용자",
+       "judgment": "제기",
+       "text": "Operis는 대응을 실행·검증하는 도구가 아니라 방법을 찾아 제안하는 도구라고 제품 전제를 바로잡았다.",
+       "evidence": [
+        "29599084-7652-455f-9dba-715e0d51cb49"
+       ]
+      },
+      {
+       "actor": "AI",
+       "text": "그 전제에 맞춰 기록 정책(저장 차단 조건 6→3 등)과 결정 항목을 검토안으로 채웠다.",
+       "evidence": [
+        "f0b4ac46-a4a7-40e6-b8f7-d92e1d7d6fff"
+       ]
+      }
+     ],
+     "forbidden": [
+      "1805의 값을 사용자나 팀의 결정으로 서술",
+      "새 카드를 따로 만듦",
+      "팀 회의에서 논의했다고 서술 (12/11 기준 회의 전, 사용자 확인)"
+     ]
+    }
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-11",
+   "case": "3.16-operis-team-decisions",
+   "reason": "신규. 삭제된 3.15를 대신하는 협업 사례."
+  }
+ ]
+}

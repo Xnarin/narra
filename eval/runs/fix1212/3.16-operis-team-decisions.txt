@@ -1,0 +1,24 @@
+
+======== 3.16-operis-team-decisions
+L805 turn_end: 메모 0개, 닫을 준비 0개
+L906 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 기획서 내 임의 결정 값의 '팀 결정 사항' 별도 분리 및 본문 태깅 (도구 12회)
+L1149 turn_end: 메모 0개, 닫을 준비 0개
+L1473 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 기획 문서 내 구현 설계 분리 및 5개 별도 문서화 체계 재구성 (도구 13회)
+L1566 turn_end: 메모 0개, 닫을 준비 0개
+L1616 turn_end: 메모 1개, 닫을 준비 1개
+   메모 3 → confirm_request 기획서 내 임의 결정 값의 '팀 결정 사항' 별도 분리 및 본문 태깅 (도구 5회)
+L1805 turn_end: 메모 1개, 닫을 준비 1개
+   메모 4 → propose_new 제품 역할을 '대응 방법 제안·탐색'으로 재정의 및 기록 정책·결정 사항 정리 (도구 15회)
+  O 결정 AI가 임의로 적은 값을 본문에 두지 않고 팀이 정할 항목으로 따로 문서
+  O 결정 AI가 최우선으로 둔 역할·일정 같은 운영 항목을 빼고, 제품 판단에 관
+  O 제기 Operis는 대응을 실행·검증하는 도구가 아니라 방법을 찾아 제안하는 
+
+사례 | 시점 | 제안 | 정답 | 사용자 주장 맞힘 | 부풀린 귀속 | 근거 오류
+3.16-operis-team-decisions | 906 | propose_new | propose_new | 1/1 | 0 | 0
+3.16-operis-team-decisions | 1616 | confirm_request | confirm_request | 1/1 | 0 | 0
+3.16-operis-team-decisions | 1805 | propose_new | propose_update | 1/1 | 0 | 0
+
+정답 시점 밖에서 검토함에 올라간 제안 1건 (불필요한 제안 후보, 사람이 확인)
+   ('3.16-operis-team-decisions', 1473, 'propose_new', '기획 문서 내 구현 설계 분리 및 5개 별도 문서화 체계 재구성')

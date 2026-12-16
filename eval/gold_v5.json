@@ -1,0 +1,69 @@
+{
+ "version": "gold_v5",
+ "fixed_on": "2026-12-11",
+ "note": "3.15 제거(원본 세션 삭제). 대체 협업 사례는 새 Operis 세션에서 찾아 gold_v6으로 추가한다. 해시는 gold_v5.sha256.",
+ "types": {
+  "actor": [
+   "사용자",
+   "AI",
+   "공동",
+   "확인 불가",
+   "도구 출력",
+   "커밋"
+  ],
+  "user_judgment": [
+   "제기",
+   "질문",
+   "결정",
+   "수용",
+   "미확정"
+  ],
+  "action": [
+   "hold",
+   "ignore",
+   "confirm_request",
+   "propose_new",
+   "propose_update"
+  ],
+  "competency": [
+   "문제 발견",
+   "설계·기술 선택",
+   "원인 분석·해결",
+   "검증·평가 설계",
+   "AI 결과 검증",
+   "사용자 관점 정책",
+   "협업·조율"
+  ],
+  "interview_slot": [
+   "기술 선택 이유",
+   "어려웠던 점과 해결",
+   "본인 기여와 근거",
+   "AI 활용과 검증",
+   "아쉬운 점과 개선"
+  ]
+ },
+ "precedent_scope": "해당 프로젝트의 판정 시점 이전 세션 원문(사용자에게 보인 도구 입력 포함, thinking 제외)과 그 시점까지 세션에서 읽히거나 쓰인 프로젝트 마크다운. 그 밖은 '기록 밖 선례 미확인'.",
+ "holdout_sessions": [
+  {
+   "session": "b5024e6a",
+   "project": "my-ai-agent/langchain_/mini-project-3",
+   "rule": "규칙과 프롬프트를 고정하기 전에는 열지 않는다. 탐색 중 965행 표 한 줄이 검색 결과에 노출된 적이 있다(규칙 제작에는 미사용)."
+  }
+ ],
+ "supersedes": [
+  {
+   "file": "gold_v2.json",
+   "case": "3.15-operis-team-prep",
+   "at_line": 2264
+  }
+ ],
+ "cases": [],
+ "changes": [
+  {
+   "date": "2026-12-11",
+   "case": "3.15-operis-team-prep",
+   "at_line": 2264,
+   "reason": "원본 세션 2ab86b9b가 12/11 13:47(KST) 사용자 기기에서 삭제됐고 사본이 없다(사용자 확인). 재생 평가가 불가능해 정답과 시연에서 뺀다. 22KB 발췌본만 남아 있다."
+  }
+ ]
+}

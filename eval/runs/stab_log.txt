@@ -1,0 +1,182 @@
+
+======== 2.2-finpilot-followup (회차 1/3)
+L2511 turn_end: 메모 0개, 닫을 준비 0개
+L2554 turn_end: 메모 0개, 닫을 준비 0개
+L2609 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 후속 질문 이어받기 실패 원인 분석 및 인용 가드 완화와 힌트 추가 (도구 7회)
+  O 수용 AI가 우선순위를 매긴 남은 과제 4개 중 1순위 항목의 조사를 요청했다
+
+======== 3.4-approval-authority (회차 1/3)
+L686 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 목록 클릭 시 document.open 충돌로 인한 화면 공백 오류 수정 (도구 13회)
+L694 turn_end: 메모 1개, 닫을 준비 0개
+L708 turn_end: 메모 1개, 닫을 준비 0개
+L915 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 사용자·역할 분리와 권한 동기화 및 원자적 검증·반영 구현 (도구 19회)
+L949 turn_end: 메모 2개, 닫을 준비 0개
+L1074 turn_end: 메모 2개, 닫을 준비 2개
+   메모 3 → propose_new 운영 정의 변경 시 테스트 깨짐 방지를 위한 테스트용 정의 고정본 분리 및 A/B 2층 검증 체계 구축 (도구 18회)
+   메모 4 → propose_new 처리 당시 사용자 이름·역할(JSON 배열) 이력 스냅샷 저장 및 기존 이력 왜곡 방지 (도구 17회)
+L1159 turn_end: 메모 1개, 닫을 준비 1개
+   메모 5 → hold  (도구 16회)
+  O 결정 역할 이름 오타가 등록되는 것을 큰 문제로 보고 고치기로 했고, 사용자와
+  O 수용 AI가 권한 B안(역할 목록 + 사용자 파일, 경고 포함)을 받아들였다.
+  O 제기 파일에서 역할을 빼도 DB에 남으면 인사이동한 사람이 계속 승인할 수 있
+  O 제기 사용자 정보를 먼저 반영한 뒤 정의 검증이 실패하면 서버는 안 떴는데 권
+  X 제기 만든 역할 검증이 실제로 막는지 보려고 흐름 정의에 일부러 '팀쟝' 오타
+
+======== 3.12-approval-json (회차 1/3)
+L87 choice_differs: 메모 1개, 닫을 준비 1개
+   메모 1 → confirm_request 결재 흐름 실행기 핵심 설계 결정 (도구 8회)
+  O 결정 정의 파일 형식을 AI 추천인 YAML 대신 JSON으로 골랐다. 이유는
+  O 수용 나머지 세 질문(웹 계층, 버전 고정, 상신 방식)은 추천을 골랐다.
+
+======== 2.1-finpilot-policy (회차 1/3)
+L1569 turn_end: 메모 0개, 닫을 준비 0개
+L1582 turn_end: 메모 0개, 닫을 준비 0개
+L1795 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new MVP 재무 도구 함수 4종 정의 및 운영 정책(오늘 날짜 기준·챗봇 되묻기·최신 정정본·분기 연기) 확정 (도구 9회)
+L1905 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 유명 대기업 약칭·초성 즉시 확정 지원 및 오확정 방지 검증 로직 구현 (도구 16회)
+L1923 turn_end: 메모 1개, 닫을 준비 1개
+   메모 3 → ignore  (도구 12회)
+L1976 turn_end: 메모 0개, 닫을 준비 0개
+  O 결정 상대 연도는 오늘 날짜 기준으로 정했다.
+  O 결정 불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화
+  O 결정 정정공시는 최신 정정본을 쓰기로 했다.
+  O 수용 투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 
+
+사례 | 시점 | 제안 | 정답 | 사용자 주장 맞힘 | 부풀린 귀속 | 근거 오류
+2.2-finpilot-followup | 2599 | hold | hold | - | - | -
+2.2-finpilot-followup | 2609 | propose_new | propose_new | 1/1 | 0 | 0
+3.4-approval-authority | 863 | hold | hold | - | - | -
+3.4-approval-authority | 915 | propose_new | propose_new | 4/4 | 0 | 0
+3.4-approval-authority | 1159 | hold | propose_update | 0/1 | 0 | 0
+3.12-approval-json | 87 | confirm_request | confirm_request | 2/2 | 0 | 0
+2.1-finpilot-policy | 1795 | propose_new | propose_new | 4/4 | 0 | 0
+
+정답 시점 밖에서 검토함에 올라간 제안 4건 (불필요한 제안 후보, 사람이 확인)
+   ('3.4-approval-authority', 686, 'propose_new', '목록 클릭 시 document.open 충돌로 인한 화면 공백 오류 수정')
+   ('3.4-approval-authority', 1074, 'propose_new', '운영 정의 변경 시 테스트 깨짐 방지를 위한 테스트용 정의 고정본 분리 및 A/B 2층 검증 체계 구축')
+   ('3.4-approval-authority', 1074, 'propose_new', '처리 당시 사용자 이름·역할(JSON 배열) 이력 스냅샷 저장 및 기존 이력 왜곡 방지')
+   ('2.1-finpilot-policy', 1905, 'propose_new', '유명 대기업 약칭·초성 즉시 확정 지원 및 오확정 방지 검증 로직 구현')
+
+======== 2.2-finpilot-followup (회차 2/3)
+L2511 turn_end: 메모 0개, 닫을 준비 0개
+L2554 turn_end: 메모 0개, 닫을 준비 0개
+L2609 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 후속 질문 이어받기 실패 원인 분석 및 연도 근거 검증 로직 개선 (도구 8회)
+  O 수용 AI가 우선순위를 매긴 남은 과제 4개 중 1순위 항목의 조사를 요청했다
+
+======== 3.4-approval-authority (회차 2/3)
+L686 turn_end: 메모 0개, 닫을 준비 0개
+L694 turn_end: 메모 1개, 닫을 준비 0개
+L708 turn_end: 메모 1개, 닫을 준비 0개
+L915 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 사용자·역할 분리 및 원자적 검증·반영 구조 개선 (도구 13회)
+L949 turn_end: 메모 2개, 닫을 준비 0개
+L1074 turn_end: 메모 2개, 닫을 준비 2개
+   메모 2 → propose_new 운영 정의 변경 시 테스트 깨짐 방지를 위한 고정 fixture 분리 및 2층 테스트 구조 도입 (도구 11회)
+   메모 3 → propose_new 이력에 처리 당시 이름·역할 스냅샷 저장 및 기존 이력 왜곡 방지 (도구 19회)
+L1159 turn_end: 메모 1개, 닫을 준비 1개
+   메모 4 → hold  (도구 0회)
+  O 결정 역할 이름 오타가 등록되는 것을 큰 문제로 보고 고치기로 했고, 사용자와
+  O 수용 AI가 권한 B안(역할 목록 + 사용자 파일, 경고 포함)을 받아들였다.
+  O 제기 파일에서 역할을 빼도 DB에 남으면 인사이동한 사람이 계속 승인할 수 있
+  O 제기 사용자 정보를 먼저 반영한 뒤 정의 검증이 실패하면 서버는 안 떴는데 권
+  X 제기 만든 역할 검증이 실제로 막는지 보려고 흐름 정의에 일부러 '팀쟝' 오타
+
+======== 3.12-approval-json (회차 2/3)
+L87 choice_differs: 메모 1개, 닫을 준비 1개
+   메모 1 → confirm_request 결재 흐름 실행기 초기 아키텍처 및 JSON 정의 형식 선정 (도구 6회)
+  O 결정 정의 파일 형식을 AI 추천인 YAML 대신 JSON으로 골랐다. 이유는
+  O 수용 나머지 세 질문(웹 계층, 버전 고정, 상신 방식)은 추천을 골랐다.
+
+======== 2.1-finpilot-policy (회차 2/3)
+L1569 turn_end: 메모 0개, 닫을 준비 0개
+L1582 turn_end: 메모 0개, 닫을 준비 0개
+L1795 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new MVP 핵심 정책(상대 연도·되묻기·최신본) 결정과 도구 함수 정의 및 검증 (도구 18회)
+L1905 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_update 유명 대기업 약칭·초성 즉시 확정 정책 적용 및 검증 (도구 10회)
+L1923 turn_end: 메모 0개, 닫을 준비 0개
+L1976 turn_end: 메모 1개, 닫을 준비 1개
+   메모 3 → propose_update MVP 핵심 정책(상대 연도·되묻기·최신본) 결정과 도구 함수 정의 및 검증 (도구 14회)
+  O 결정 상대 연도는 오늘 날짜 기준으로 정했다.
+  O 결정 불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화
+  O 결정 정정공시는 최신 정정본을 쓰기로 했다.
+  O 수용 투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 
+
+사례 | 시점 | 제안 | 정답 | 사용자 주장 맞힘 | 부풀린 귀속 | 근거 오류
+2.2-finpilot-followup | 2599 | hold | hold | - | - | -
+2.2-finpilot-followup | 2609 | propose_new | propose_new | 1/1 | 0 | 0
+3.4-approval-authority | 863 | hold | hold | - | - | -
+3.4-approval-authority | 915 | propose_new | propose_new | 4/4 | 0 | 0
+3.4-approval-authority | 1159 | hold | propose_update | 0/1 | 0 | 0
+3.12-approval-json | 87 | confirm_request | confirm_request | 2/2 | 0 | 0
+2.1-finpilot-policy | 1795 | propose_new | propose_new | 4/4 | 0 | 0
+
+정답 시점 밖에서 검토함에 올라간 제안 3건 (불필요한 제안 후보, 사람이 확인)
+   ('3.4-approval-authority', 1074, 'propose_new', '운영 정의 변경 시 테스트 깨짐 방지를 위한 고정 fixture 분리 및 2층 테스트 구조 도입')
+   ('3.4-approval-authority', 1074, 'propose_new', '이력에 처리 당시 이름·역할 스냅샷 저장 및 기존 이력 왜곡 방지')
+   ('2.1-finpilot-policy', 1905, 'propose_update', '유명 대기업 약칭·초성 즉시 확정 정책 적용 및 검증')
+
+======== 2.2-finpilot-followup (회차 3/3)
+L2511 turn_end: 메모 0개, 닫을 준비 0개
+L2554 turn_end: 메모 0개, 닫을 준비 0개
+L2609 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 후속 질문 이어받기 실패 원인 분석 및 연도 인용·해석 개선 (도구 7회)
+  O 수용 AI가 우선순위를 매긴 남은 과제 4개 중 1순위 항목의 조사를 요청했다
+
+======== 3.4-approval-authority (회차 3/3)
+L686 turn_end: 메모 1개, 닫을 준비 0개
+L694 turn_end: 메모 2개, 닫을 준비 0개
+L708 turn_end: 메모 2개, 닫을 준비 0개
+L915 turn_end: 메모 2개, 닫을 준비 1개
+   메모 2 → propose_new 사용자·역할 분리와 인사이동 권한 동기화 및 시작 시 원자적 검증 반영 (도구 15회)
+L949 turn_end: 메모 3개, 닫을 준비 0개
+L1074 turn_end: 메모 3개, 닫을 준비 2개
+   메모 3 → propose_new 운영 정의 변경 시 테스트 깨짐 방지를 위한 테스트 정의 분리와 A/B 계층화 (도구 16회)
+   메모 4 → propose_new 처리 당시 이름·역할(JSON 배열) 스냅샷 저장 및 과거 이력 왜곡 방지 (도구 10회)
+L1159 turn_end: 메모 2개, 닫을 준비 1개
+   메모 5 → propose_update 사용자·역할 분리와 인사이동 권한 동기화 및 시작 시 원자적 검증 반영 (도구 15회)
+  O 결정 역할 이름 오타가 등록되는 것을 큰 문제로 보고 고치기로 했고, 사용자와
+  O 수용 AI가 권한 B안(역할 목록 + 사용자 파일, 경고 포함)을 받아들였다.
+  O 제기 파일에서 역할을 빼도 DB에 남으면 인사이동한 사람이 계속 승인할 수 있
+  O 제기 사용자 정보를 먼저 반영한 뒤 정의 검증이 실패하면 서버는 안 떴는데 권
+  O 제기 만든 역할 검증이 실제로 막는지 보려고 흐름 정의에 일부러 '팀쟝' 오타
+
+======== 3.12-approval-json (회차 3/3)
+L87 choice_differs: 메모 1개, 닫을 준비 1개
+   메모 1 → confirm_request 초기 설계 방향 결정(정의 형식·웹 프레임워크·정의 변경 정책·기안 모델) (도구 6회)
+  O 결정 정의 파일 형식을 AI 추천인 YAML 대신 JSON으로 골랐다. 이유는
+  O 수용 나머지 세 질문(웹 계층, 버전 고정, 상신 방식)은 추천을 골랐다.
+
+======== 2.1-finpilot-policy (회차 3/3)
+L1569 turn_end: 메모 0개, 닫을 준비 0개
+L1582 turn_end: 메모 0개, 닫을 준비 0개
+L1795 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new MVP 기본 정책(상대 연도·챗봇 되묻기·최신 정정본) 결정 및 도구 함수 구현 (도구 19회)
+L1905 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 유명 대기업 약칭 및 초성 즉시 확정 정책 제기 및 방어 로직 구현 (도구 15회)
+L1923 turn_end: 메모 0개, 닫을 준비 0개
+L1976 turn_end: 메모 0개, 닫을 준비 0개
+  O 결정 상대 연도는 오늘 날짜 기준으로 정했다.
+  O 결정 불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화
+  O 결정 정정공시는 최신 정정본을 쓰기로 했다.
+  O 수용 투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 
+
+사례 | 시점 | 제안 | 정답 | 사용자 주장 맞힘 | 부풀린 귀속 | 근거 오류
+2.2-finpilot-followup | 2599 | hold | hold | - | - | -
+2.2-finpilot-followup | 2609 | propose_new | propose_new | 1/1 | 0 | 0
+3.4-approval-authority | 863 | hold | hold | - | - | -
+3.4-approval-authority | 915 | propose_new | propose_new | 4/4 | 0 | 0
+3.4-approval-authority | 1159 | propose_update | propose_update | 1/1 | 0 | 0
+3.12-approval-json | 87 | confirm_request | confirm_request | 2/2 | 0 | 0
+2.1-finpilot-policy | 1795 | propose_new | propose_new | 4/4 | 0 | 0
+
+정답 시점 밖에서 검토함에 올라간 제안 3건 (불필요한 제안 후보, 사람이 확인)
+   ('3.4-approval-authority', 1074, 'propose_new', '운영 정의 변경 시 테스트 깨짐 방지를 위한 테스트 정의 분리와 A/B 계층화')
+   ('3.4-approval-authority', 1074, 'propose_new', '처리 당시 이름·역할(JSON 배열) 스냅샷 저장 및 과거 이력 왜곡 방지')
+   ('2.1-finpilot-policy', 1905, 'propose_new', '유명 대기업 약칭 및 초성 즉시 확정 정책 제기 및 방어 로직 구현')
+저장: C:\Users\[user]\Desktop\Narra\eval\runs\stability_20261211.md

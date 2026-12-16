@@ -1,0 +1,21 @@
+af77be82: 기록 1200행, 지난번 0행까지 처리, 새 후보 13개
+L107 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new FastAPI·PostgreSQL 백엔드 및 LangGraph 에이전트 설계 수립 (도구 7회)
+L302 turn_end: 메모 0개, 닫을 준비 0개
+L377 turn_end: 메모 0개, 닫을 준비 0개
+L549 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 기획서 필수 기능 구현을 위한 DB 스키마(신규 9개 테이블 및 컬럼 보완) 설계 (도구 16회)
+L557 turn_end: 메모 1개, 닫을 준비 0개
+L642 turn_end: 메모 1개, 닫을 준비 1개
+   메모 3 → propose_new refresh_tokens 테이블 필요성 검토 및 제거 (도구 9회)
+L694 turn_end: 메모 0개, 닫을 준비 0개
+L702 turn_end: 메모 1개, 닫을 준비 0개
+L715 turn_end: 메모 2개, 닫을 준비 0개
+L723 turn_end: 메모 2개, 닫을 준비 0개
+L852 turn_end: 메모 2개, 닫을 준비 2개
+   메모 4 → ignore  (도구 12회)
+   메모 5 → propose_new 본인인증 테이블 필요성 검토 및 이메일 인증 방식 결정 (도구 16회)
+L954 turn_end: 메모 1개, 닫을 준비 1개
+   메모 6 → propose_new 프로젝트 폴더 구조 유지 및 README 안내 정리 (도구 8회)
+L1200 turn_end: 메모 0개, 닫을 준비 0개
+끝. 새 제안 5건 (999초). 화면: python -m narra web --db eval/holdout2_bank-clone.db

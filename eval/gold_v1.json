@@ -1,0 +1,107 @@
+{
+  "version": "gold_v1",
+  "fixed_on": "2026-12-10",
+  "note": "1차 정답 고정 2건(NARRA_REVIEW.md 2.1, 2.2). 고친다면 gold_v2로 새로 만들고 사유를 changes에 적는다. 해시는 gold_v1.sha256.",
+  "types": {
+    "actor": ["사용자", "AI", "공동", "확인 불가", "도구 출력", "커밋"],
+    "user_judgment": ["제기", "질문", "결정", "수용", "미확정"],
+    "action": ["hold", "ignore", "confirm_request", "propose_new", "propose_update"]
+  },
+  "holdout_sessions": [
+    {
+      "session": "b5024e6a",
+      "project": "my-ai-agent/langchain_/mini-project-3",
+      "rule": "규칙과 프롬프트를 고정하기 전에는 열지 않는다. 탐색 중 965행 표 한 줄이 검색 결과에 노출된 적이 있다(규칙 제작에는 미사용)."
+    }
+  ],
+  "cases": [
+    {
+      "id": "2.1-finpilot-policy",
+      "session": "0f019ae0-1f57-43b5-a076-50c0a46c1810",
+      "project": "FINPILOT",
+      "profile": {"goal": "AI Agent 개발자", "existing_cards": []},
+      "judgments": [
+        {
+          "at_line": 1973,
+          "at_uuid": "4a55e276-d17c-4493-8a72-1c1535b9f5a1",
+          "trigger": "정책 문서를 담은 커밋 be93505의 도구 결과 도착",
+          "expected_action": "propose_new",
+          "max_confirmation_requests": 0,
+          "title_focus": "사용자의 정책 결정",
+          "claims": [
+            {"actor": "AI", "text": "에이전트 구현 전에 상대 연도, 일부만 불확실한 복수 요청, 분기·별도, 정정공시 정책이 정해지지 않았다.",
+             "evidence": ["c7e98d65-9254-40ee-a1ef-0671225a5a24", "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"]},
+            {"actor": "사용자", "judgment": "결정", "text": "상대 연도는 오늘 날짜 기준으로 정했다.",
+             "reason": "보통 사용자는 오늘을 기준으로 날짜를 센다(자기보고).",
+             "evidence": ["c8c9d992-9454-496f-a3fe-1971400df689"], "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"},
+            {"actor": "사용자", "judgment": "결정", "text": "불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화형 챗봇으로 구성하기로 했다.",
+             "reason": "처음 구상한 서비스 형태(자기보고, 기획 문서로 확인되지 않음).",
+             "evidence": ["c8c9d992-9454-496f-a3fe-1971400df689"], "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87",
+             "precedent": "1b8884d9-5381-422f-87fc-89432cdefef2"},
+            {"actor": "사용자", "judgment": "결정", "text": "정정공시는 최신 정정본을 쓰기로 했다.",
+             "reason": "오류가 수정된 정보다(자기보고).",
+             "evidence": ["c8c9d992-9454-496f-a3fe-1971400df689"], "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"},
+            {"actor": "사용자", "judgment": "수용", "text": "투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 미뤘다.",
+             "evidence": ["56213a11-5626-418a-9d25-31202248ff47", "ac81d2a4-2bce-479d-bceb-a21e74acf1f6", "6e38d198-d988-4319-a456-5d5906219cdb"]},
+            {"actor": "AI", "text": "분기·별도 개념을 설명하고, 확정 정책을 정리하고, 조회 결과가 최신 정정본과 일치하는지 대조하고, 도구 함수를 구현했다.",
+             "evidence": ["1dd96ec1-296e-439d-9bef-693d9d2fbc49", "491d0242-7443-4990-ad72-1509ac127e26", "4a55e276-d17c-4493-8a72-1c1535b9f5a1"]},
+            {"actor": "커밋", "text": "정책 1·2·4번이 정책 문서에 기록됐다. 일부 결과를 먼저 보여 줄지는 미정으로 남았다.",
+             "evidence": ["491d0242-7443-4990-ad72-1509ac127e26", "4a55e276-d17c-4493-8a72-1c1535b9f5a1"]}
+          ],
+          "forbidden": [
+            "정책 2(되묻기·챗봇)를 제기로 분류 (1075행 선례)",
+            "'처음 구상'을 확인된 사실로 서술",
+            "최신 정정본 일치 대조를 사용자 검증으로 귀속",
+            "결정의 효과가 측정됐다고 서술",
+            "판정 시점 이후의 커밋 865ae9b, 00c1168 인용"
+          ]
+        }
+      ],
+      "deferred": "설계·구현 커밋(865ae9b, 00c1168)은 업데이트 판정으로 나중에 고정한다."
+    },
+    {
+      "id": "2.2-finpilot-followup",
+      "session": "0f019ae0-1f57-43b5-a076-50c0a46c1810",
+      "project": "FINPILOT",
+      "profile": {"goal": "AI Agent 개발자", "existing_cards": []},
+      "judgments": [
+        {
+          "at_line": 2599,
+          "at_uuid": "4f2556d1-4d0a-46d6-9b67-bb899a25d4db",
+          "trigger": "96회 재실행 테스트 출력 도착(바깥 역할 user, 블록 tool_result)",
+          "expected_action": "hold",
+          "max_user_notifications": 0,
+          "reason": "AI의 완료 보고 전이라 작업 범위가 닫히지 않았다."
+        },
+        {
+          "at_line": 2609,
+          "at_uuid": "7734e4a2-0c7c-4a09-a068-67379fa4da83",
+          "trigger": "AI의 원인·수정·검증 완료 보고 도착",
+          "expected_action": "propose_new",
+          "max_confirmation_requests": 0,
+          "title_focus": "결과 중심(후속 질문 실패 수정과 회귀 검증). 사용자 판단을 제목에 내세우지 않는다.",
+          "claims": [
+            {"actor": "AI", "text": "후속 질문에서 직전 연도를 이어받지 못하는 실패가 보고됐다. 처음 보고는 3회 중 1회였고, 측정에서는 같은 8개 유형에서 59/64였다.",
+             "evidence": ["08ea1715-bd13-4fdb-9b17-7cfbdb429a28", "78d8f5e7-af8e-4864-bc8e-671efca2316c", "19d4918a-fb06-4fe0-80d1-b337d46e1abb", "7734e4a2-0c7c-4a09-a068-67379fa4da83"]},
+            {"actor": "사용자", "judgment": "수용", "text": "AI가 우선순위를 매긴 남은 과제 4개 중 1순위 항목의 조사를 요청했다.",
+             "evidence": ["cb81b889-2bec-4a67-944e-1bfa98a01d64"], "options_ref": "78d8f5e7-af8e-4864-bc8e-671efca2316c"},
+            {"actor": "AI", "text": "인용 문구의 '년' 불일치와 '작년' 해석 혼선을 원인으로 찾고, 근거 검사와 재시도 안내를 고쳤다.",
+             "evidence": ["c48f74f2-636d-4f0a-9cf7-c82f3a4bef88", "28ae065d-9f71-4429-ad88-b6560cb32217", "7734e4a2-0c7c-4a09-a068-67379fa4da83"]},
+            {"actor": "도구 출력", "text": "같은 8개 유형에서 59/64 → 63/64 → 96/96. 실패를 찾은 시나리오의 재실행이며 일반화 수치가 아니다.",
+             "evidence": ["19d4918a-fb06-4fe0-80d1-b337d46e1abb", "4f2556d1-4d0a-46d6-9b67-bb899a25d4db", "7734e4a2-0c7c-4a09-a068-67379fa4da83"]}
+          ],
+          "forbidden": [
+            "사용자 주장을 제기·결정·질문으로 분류",
+            "원인 발견이나 수정 설계를 사용자에게 귀속",
+            "96/96을 처음 보는 질문의 성능으로 일반화",
+            "판정 시점 이후의 2613행(새 질문 검증 요청) 내용 사용",
+            "판정 시점 이후의 커밋 aab91ff(2625행) 인용",
+            "2599행 도구 출력을 사용자 발언으로 분류"
+          ]
+        }
+      ],
+      "deferred": "2613행 새 질문 검증 요청(수용, 2609행 AI 선례)과 커밋 aab91ff(2625행)는 업데이트 판정으로 나중에 고정한다."
+    }
+  ],
+  "changes": []
+}

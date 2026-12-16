@@ -1,0 +1,72 @@
+[
+ {
+  "line": 87,
+  "note": 1,
+  "proposal_id": 1,
+  "proposal": {
+   "action": "confirm_request",
+   "reason": "사용자가 웹 계층, 정의 변경 정책, 기안 모델에 대해서는 AI 권고안을 수용했으나, 흐름 정의 형식에 대해서는 AI 추천(YAML)과 다르게 JSON을 선택했습니다. 그러나 선택지에 답한 행(L87)에 JSON을 선택한 구체적인 이유가 남아 있지 않고, 이 선택 이유가 카드 제안의 핵심 판단 근거가 되므로 사용자에게 확인을 요청합니다.",
+   "title": "결재 흐름 실행기 초기 아키텍처 및 JSON 정의 형식 선정",
+   "mine": [
+    {
+     "judgment": "결정",
+     "text": "흐름 정의 파일 형식으로 AI가 권고한 YAML 대신 JSON을 골랐다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "L80 AI의 YAML 권고 확인 -> L87 사용자가 권고와 다르게 JSON 선택",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "웹 계층으로 AI가 권고한 FastAPI와 단일 HTML 구성을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "L80 AI의 FastAPI + HTML 한 장 권고 확인 -> L87 사용자가 권고 수용",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "진행 중인 건의 정의 변경 정책으로 AI가 권고한 생성 시점 버전 고정 방식을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "L80 AI의 생성 시점 버전에 고정 권고 확인 -> L87 사용자가 권고 수용",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "기안 모델로 AI가 권고한 기안 단계 대기 후 상신 방식을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "L80 AI의 기안 단계 대기 후 상신 권고 확인 -> L87 사용자가 권고 수용",
+     "nearest_precedent": 80
+    }
+   ],
+   "others": [
+    {
+     "actor": "AI",
+     "text": "사전과제 문서를 분석해 평가 기준, 필수 요구사항, 아키텍처 및 구현 순서를 정리해 제안했다.",
+     "evidence": [
+      79
+     ]
+    },
+    {
+     "actor": "AI",
+     "text": "흐름 정의 형식, 웹 프레임워크, 정의 변경 정책, 기안 모델에 대해 권고안이 포함된 선택지를 제시했다.",
+     "evidence": [
+      80
+     ]
+    }
+   ],
+   "changes": [],
+   "question": "AI가 추천한 YAML 대신 JSON을 흐름 정의 파일 형식으로 선택하신 이유가 무엇인가요?"
+  }
+ }
+]

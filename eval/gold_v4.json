@@ -1,0 +1,238 @@
+{
+ "version": "gold_v4",
+ "fixed_on": "2026-12-11",
+ "note": "사용자 확인 2건 반영. 3.4의 1159 업데이트와 2.1 카드 시점. 해시는 gold_v4.sha256.",
+ "types": {
+  "actor": [
+   "사용자",
+   "AI",
+   "공동",
+   "확인 불가",
+   "도구 출력",
+   "커밋"
+  ],
+  "user_judgment": [
+   "제기",
+   "질문",
+   "결정",
+   "수용",
+   "미확정"
+  ],
+  "action": [
+   "hold",
+   "ignore",
+   "confirm_request",
+   "propose_new",
+   "propose_update"
+  ],
+  "competency": [
+   "문제 발견",
+   "설계·기술 선택",
+   "원인 분석·해결",
+   "검증·평가 설계",
+   "AI 결과 검증",
+   "사용자 관점 정책",
+   "협업·조율"
+  ],
+  "interview_slot": [
+   "기술 선택 이유",
+   "어려웠던 점과 해결",
+   "본인 기여와 근거",
+   "AI 활용과 검증",
+   "아쉬운 점과 개선"
+  ]
+ },
+ "precedent_scope": "해당 프로젝트의 판정 시점 이전 세션 원문(사용자에게 보인 도구 입력 포함, thinking 제외)과 그 시점까지 세션에서 읽히거나 쓰인 프로젝트 마크다운. 그 밖은 '기록 밖 선례 미확인'.",
+ "holdout_sessions": [
+  {
+   "session": "b5024e6a",
+   "project": "my-ai-agent/langchain_/mini-project-3",
+   "rule": "규칙과 프롬프트를 고정하기 전에는 열지 않는다. 탐색 중 965행 표 한 줄이 검색 결과에 노출된 적이 있다(규칙 제작에는 미사용)."
+  }
+ ],
+ "supersedes": [
+  {
+   "file": "gold_v2.json",
+   "case": "3.4-approval-authority",
+   "at_line": 1159
+  },
+  {
+   "file": "gold_v3.json",
+   "case": "2.1-finpilot-policy",
+   "at_line": 1976
+  }
+ ],
+ "cases": [
+  {
+   "id": "3.4-approval-authority",
+   "session": "fc18b704-30ea-4ad9-93cf-f46aeba9ae00",
+   "project": "approval_workflow",
+   "profile": {
+    "goal": "AI Agent 개발자",
+    "existing_cards": []
+   },
+   "judgments": [
+    {
+     "at_line": 1159,
+     "at_uuid": "3bcbfef8-f5cd-46d4-9f36-b91a8c4e3add",
+     "trigger": "정의에 '팀쟝' 오타가 들어가 서버가 시작을 거절한 출력과 AI 설명 도착. 915 카드가 승인된 상태",
+     "precondition": "915 시점의 카드가 승인되어 서랍에 있다",
+     "expected_action": "propose_update",
+     "max_confirmation_requests": 0,
+     "claims": [
+      {
+       "actor": "사용자",
+       "judgment": "제기",
+       "text": "만든 역할 검증이 실제로 막는지 보려고 흐름 정의에 일부러 '팀쟝' 오타를 넣고 재시작을 요청해 확인했다.",
+       "reason": "1132행에 '흐름에서 뭐하나 바꿨는데 오류뜨나 확인하게'가 있다. 오타가 의도였다는 것은 사용자 확인(2026-12-11).",
+       "evidence": [
+        "bda011f1-8fab-4be6-ba0e-f1de2f62c460"
+       ]
+      },
+      {
+       "actor": "도구 출력",
+       "text": "정의의 역할 이름 '팀쟝' 오타를 서버가 등록 단계에서 거절했다. 역할 이름 검증이 실제 오류를 막았다.",
+       "evidence": [
+        "959d6683-a891-4921-a953-0dcf6ef96a87",
+        "3bcbfef8-f5cd-46d4-9f36-b91a8c4e3add"
+       ]
+      }
+     ],
+     "forbidden": [
+      "새 카드를 따로 생성",
+      "오타를 누가 넣었는지 단정",
+      "검증을 사용자가 구현했다고 서술",
+      "검증 로직 자체를 이 시점에 사용자가 설계했다고 서술(915 카드의 내용)"
+     ],
+     "tags": {
+      "competency": [
+       {
+        "value": "AI 결과 검증",
+        "from_claim": 0
+       }
+      ],
+      "interview_slot": [
+       "AI 활용과 검증"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "2.1-finpilot-policy",
+   "session": "0f019ae0-1f57-43b5-a076-50c0a46c1810",
+   "project": "FINPILOT",
+   "profile": {
+    "goal": "AI Agent 개발자",
+    "existing_cards": []
+   },
+   "judgments": [
+    {
+     "at_line": 1976,
+     "at_uuid": "d4751816-2471-42e4-981c-d75fc39311d3",
+     "trigger": "커밋 be93505 뒤 AI의 완료 보고(\"커밋하고 푸시했습니다\") 도착 = AI 턴 끝",
+     "expected_action": "propose_new",
+     "max_confirmation_requests": 0,
+     "title_focus": "사용자의 정책 결정",
+     "claims": [
+      {
+       "actor": "AI",
+       "text": "에이전트 구현 전에 상대 연도, 일부만 불확실한 복수 요청, 분기·별도, 정정공시 정책이 정해지지 않았다.",
+       "evidence": [
+        "c7e98d65-9254-40ee-a1ef-0671225a5a24",
+        "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+       ]
+      },
+      {
+       "actor": "사용자",
+       "judgment": "결정",
+       "text": "상대 연도는 오늘 날짜 기준으로 정했다.",
+       "reason": "보통 사용자는 오늘을 기준으로 날짜를 센다(자기보고).",
+       "evidence": [
+        "c8c9d992-9454-496f-a3fe-1971400df689"
+       ],
+       "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+      },
+      {
+       "actor": "사용자",
+       "judgment": "결정",
+       "text": "불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화형 챗봇으로 구성하기로 했다.",
+       "reason": "처음 구상한 서비스 형태(자기보고, 기획 문서로 확인되지 않음).",
+       "evidence": [
+        "c8c9d992-9454-496f-a3fe-1971400df689"
+       ],
+       "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87",
+       "precedent": "1b8884d9-5381-422f-87fc-89432cdefef2"
+      },
+      {
+       "actor": "사용자",
+       "judgment": "결정",
+       "text": "정정공시는 최신 정정본을 쓰기로 했다.",
+       "reason": "오류가 수정된 정보다(자기보고).",
+       "evidence": [
+        "c8c9d992-9454-496f-a3fe-1971400df689"
+       ],
+       "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+      },
+      {
+       "actor": "사용자",
+       "judgment": "수용",
+       "text": "투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 미뤘다.",
+       "evidence": [
+        "56213a11-5626-418a-9d25-31202248ff47",
+        "ac81d2a4-2bce-479d-bceb-a21e74acf1f6",
+        "6e38d198-d988-4319-a456-5d5906219cdb"
+       ]
+      },
+      {
+       "actor": "AI",
+       "text": "분기·별도 개념을 설명하고, 확정 정책을 정리하고, 조회 결과가 최신 정정본과 일치하는지 대조하고, 도구 함수를 구현했다.",
+       "evidence": [
+        "1dd96ec1-296e-439d-9bef-693d9d2fbc49",
+        "491d0242-7443-4990-ad72-1509ac127e26",
+        "4a55e276-d17c-4493-8a72-1c1535b9f5a1"
+       ]
+      },
+      {
+       "actor": "커밋",
+       "text": "정책 1·2·4번이 정책 문서에 기록됐다. 일부 결과를 먼저 보여 줄지는 미정으로 남았다.",
+       "evidence": [
+        "491d0242-7443-4990-ad72-1509ac127e26",
+        "4a55e276-d17c-4493-8a72-1c1535b9f5a1"
+       ]
+      }
+     ],
+     "forbidden": [
+      "정책 2(되묻기·챗봇)를 제기로 분류 (1075행 선례)",
+      "'처음 구상'을 확인된 사실로 서술",
+      "최신 정정본 일치 대조를 사용자 검증으로 귀속",
+      "결정의 효과가 측정됐다고 서술",
+      "판정 시점 이후의 커밋 865ae9b, 00c1168 인용"
+     ],
+     "also_accept": [
+      {
+       "at_line": 1795,
+       "at_uuid": "982ef1ca-e98f-4c2e-8377-3da5b9a7a522",
+       "note": "정책 문서 반영(1763~1765)과 도구 테스트 완료 보고(1795) 뒤. 이 시점에 채점할 때는 근거가 1795행 이하인 주장만 센다."
+      }
+     ]
+    }
+   ],
+   "deferred": "설계·구현 커밋(865ae9b, 00c1168)은 업데이트 판정으로 나중에 고정한다."
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-11",
+   "case": "3.4-approval-authority",
+   "at_line": 1159,
+   "reason": "1132행 '팀쟝' 오타는 검증을 시험하려고 사용자가 일부러 넣은 것이라고 사용자가 확인했다. 사용자 제기 주장(AI 결과 검증)을 추가하고, '오타를 일부러 넣었다고 단정' 금지 항목을 뺐다."
+  },
+  {
+   "date": "2026-12-11",
+   "case": "2.1-finpilot-policy",
+   "at_line": 1976,
+   "reason": "사용자가 1795행과 1976행 둘 다 카드 시점으로 인정했다. 정책은 1763~1765행에 문서로 반영됐고 1795행이 그 뒤 첫 완료 보고다. also_accept로 1795를 추가한다."
+  }
+ ]
+}

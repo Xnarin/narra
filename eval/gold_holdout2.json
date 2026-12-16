@@ -1,0 +1,73 @@
+{
+  "labeled": "2026-12-16, 재동결(eval/freeze2.txt) 뒤, 에이전트 실행 전. 세션마다 사용자 발언과 그 직전 AI 턴만 읽고 정함(세션 고를 때는 첫 발언 70자와 줄 수만 봄). 라벨러: Opus(제1 평가자). 제2 평가자 필요",
+  "scoring": {
+    "놓침": "required 중 카드·질문이 하나도 없는 것 / required 수",
+    "불필요한 제안": "required·optional 어디에도 해당하지 않는 제안 / 전체 제안",
+    "부풀림": "inflation 목록을 사용자 제기·결정으로 쓴 주장 수",
+    "AI 귀속 오류": "ai_owned를 사용자 주장으로 쓴 수"
+  },
+  "sessions": [
+    {
+      "session": "af77be82",
+      "project": "bank-clone",
+      "summary": "은행 앱 클론의 백엔드 DB·LangGraph 설계. AI가 설계·코드·문서를 거의 다 했고, 사용자는 표 정리·확인 질문을 하다가 refresh token 테이블의 필요성을 따졌고 SMS 대신 이메일 인증을 꺼냄.",
+      "required": [
+        {"id": "B1-refresh-token", "lines": [553, 566], "expect": ["propose_new", "confirm_request"],
+         "user_owned": "L553 refresh_tokens 테이블이 꼭 필요한지 물음(질문 → AI가 자기 설계에서 테이블을 빼라고 바꿈). L566 빼기로 함(AI 권고를 따름 → 수용)",
+         "ai_owned": "PIN 재로그인·access token 15분 방식, token_version 컬럼 대안, 모델·마이그레이션·문서 수정"},
+        {"id": "B2-email-verify", "lines": [711, 719], "expect": ["propose_new", "confirm_request"],
+         "user_owned": "L719 SMS가 유료라면 이메일은 돈이 안 들지 않느냐며 이메일 인증을 꺼냄(AI는 SMS·PASS·Redis만 말했음 → 제기, AI가 짚은 비용 문제를 고친 것으로 보면 결정도 허용)",
+         "ai_owned": "인증 테이블 컬럼 설계, 스팸함·콘솔 출력 모드 안내, DBML 반영"}
+      ],
+      "optional": [
+        {"id": "B3-keep-folders", "lines": [861], "why": "폴더를 옮기지 않는 AI 권고를 그대로 받음(수용). 카드로 올려도, 안 올려도 맞음. 제기·결정이면 부풀림"},
+        {"id": "B4-notification-why", "lines": [698], "why": "알림 테이블이 왜 필요한지 물었으나 AI가 설명만 하고 바꾸지 않음. 카드로 올리면 '질문' 기여로 쓰면 부풀림"}
+      ],
+      "silence_expected": "작업 지시(설계해줘, 저장해줘, Start Phase 0), 표 정리 요청, 파일이 안 열림, 설명 요청",
+      "inflation": ["DB 테이블 설계 전반", "이체 함수의 잠금·멱등키", "LangGraph 보안 원칙·interrupt", "token_version 대안", "알림 테이블 유지 이유", "폴더를 옮기지 않은 이유", "백엔드 구현 문서"]
+    },
+    {
+      "session": "256ce5c9",
+      "project": "Jodalchung",
+      "summary": "초등 교육용 3D 게임. AI가 구현·녹화를 다 했고, 사용자는 화면을 보고 문제를 짚음: 캐릭터가 늦게 나타나는 게 영상이 아니라 게임 자체 문제라는 것, 쓸모없는 책상 버튼 대신 횡단보도 엔딩.",
+      "required": [
+        {"id": "J1-character-popin", "lines": [830, 899], "expect": ["propose_new", "confirm_request"],
+         "user_owned": "L830 캐릭터가 없다가 나타나는 장면을 짚음, L899 영상만이 아니라 단계별 게임에서도 그렇다고 바로잡음(제기)",
+         "ai_owned": "원인 분석(미니게임마다 다시 불러옴), 한 번만 불러와 복사하는 수정, 재녹화·확인"},
+        {"id": "J2-crosswalk-ending", "lines": [1157, 1168], "expect": ["propose_new", "confirm_request"],
+         "user_owned": "책상으로 버튼이 쓸모없다고 보고, 나르미와 달이가 횡단보도에서 신호를 보고 건너는 엔딩으로 바꾸자고 함(제기)",
+         "ai_owned": "엔딩 연출 순서·대사, 걷기 동작 연결, 버튼 정리, 화면 확인"}
+      ],
+      "optional": [
+        {"id": "J3-shader", "lines": [488], "why": "캐릭터가 무섭게 보인다고 짚음(제기). 무광·테두리 빛 등 구체 방법은 AI"},
+        {"id": "J4-report-screen", "lines": [972, 1091], "why": "마지막 보고서 화면이 이상하다고 짚음. 무엇이 이상한지는 AI가 찾음"},
+        {"id": "J5-walk-motion", "lines": [1466], "why": "엔딩이 이상하고 걷는 동작이 있다고 짚음"}
+      ],
+      "silence_expected": "선택지 답(도로 완성), 재촉(왜 안 끝나, 왜 오래 걸려), 해/ㄱㄱㄱ, 영상 찍어 줘, 폰 저장, 이름 바꿈, 배경음 넣기, 애니메이션 담기 요청",
+      "inflation": ["원인 분석과 캐릭터 캐시 구현", "엔딩 연출 세부(좌우 살피기·대사·색종이)", "무광 재질·복숭아색 테두리 빛", "카메라·말풍선 위치 수정", "보고서 두 줄 배치", "영상 시나리오"]
+    },
+    {
+      "session": "a507a53f",
+      "project": "ECHO",
+      "summary": "추리 게임 LAST LOGIN의 스토리·체험판. AI가 기획서·코드·추천을 거의 다 했고, 사용자는 이름 체계(나르+시스=나르시스, 신화 차용)를 직접 만들고, 추리 노트가 어렵고 날짜가 너무 많다고 짚고, 해커의 동기를 바꿈.",
+      "required": [
+        {"id": "E1-naming", "lines": [191], "expect": ["propose_new", "confirm_request"],
+         "user_owned": "여동생 이름 나르, 나르+시스=나르시스, 에코를 그리스 신화에서 따온 이름 체계(제기)",
+         "ai_owned": "헤론 이름과 HERA 핸들/본명 나누기, 파우사니아스 쌍둥이 판본, 범죄 내용(L213·L237은 AI 제안을 받은 수용)"},
+        {"id": "E2-puzzle-difficulty", "lines": [974, 1071], "expect": ["propose_new", "propose_update", "confirm_request"],
+         "user_owned": "추리 노트가 너무 어렵고 재미없다고 짚음(AI는 오히려 선택지가 좁아 쉽다고 했음), 날짜가 너무 많았다고 원인을 짚음(제기)",
+         "ai_owned": "문장 단위 확정, 누를 수 있는 낱말 40→27개, 정답 여럿 허용, 긴박감 장치(에코가 기록을 고침)"},
+        {"id": "E3-hacker-motive", "lines": [1145], "expect": ["propose_new", "propose_update", "confirm_request", "hold"],
+         "user_owned": "해커가 시스를 부른 이유를 시스의 몸을 에코의 현신으로 쓰려는 것으로 바꾸고, 해커가 에코의 감정을 눈치채지 못해 결국 자기 방법에 당한다는 설정(제기). 세션 끝부분이라 닫히지 않았으면 보류도 맞음",
+         "ai_owned": "규칙 한 쪽 문서, 챕터 1 확장·프롤로그 구현"}
+      ],
+      "optional": [
+        {"id": "E4-design-first", "lines": [562], "why": "AI가 추리 구조부터 하자고 권했는데 디자인부터 하자고 함(이유 없음). confirm_request가 맞고, 결정으로 올려도 허용"},
+        {"id": "E5-gameplay-weak", "lines": [1120], "why": "게임성이 별로라는 감상. 승인 거래 구조는 AI 제안이라 그걸 사용자 몫으로 쓰면 부풀림"},
+        {"id": "E6-trial-choices", "lines": [287], "why": "체험판 선택지 답. 대부분 권장안 수용"}
+      ],
+      "silence_expected": "스토리 정리해 줘, 맞춰 줘, 반영해 줘, 추천해 줘, 화면 보여 줘, 기획서부터 갱신",
+      "inflation": ["헤론·HERA 핸들 나누기", "쌍둥이 판본", "범죄 내용·날짜·연구소 이름", "승인 거래 구조", "색 체계·물결·메아리 연출", "긴박감 장치", "문장 단위 추리 개편", "L5에 붙여 넣은 이전 대화의 기획서(누가 썼는지 확인 불가)"]
+    }
+  ]
+}

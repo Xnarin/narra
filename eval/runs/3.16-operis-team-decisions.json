@@ -1,0 +1,119 @@
+[
+ {
+  "line": 906,
+  "note": 1,
+  "proposal_id": 1,
+  "proposal": {
+   "action": "propose_new",
+   "reason": "AI가 제안한 03 수정 사항 중 임의 작성값 정리에 대해 사용자가 별도 문서 분리를 지시하였고, AI가 00_팀_결정_사항.md 생성 및 본문 태그 연결 작업을 완료하여 에피소드가 닫혔으므로 propose_new로 제안합니다.",
+   "title": "AI 임의 작성값을 팀 결정 사항 문서로 분리 및 본문 태그 연결",
+   "mine": [
+    {
+     "judgment": "결정",
+     "text": "AI가 임의로 정한 값들을 별도 문서로 분리해 팀 결정 사항으로 관리하도록 정했다.",
+     "evidence": [
+      826
+     ],
+     "options_ref": 821,
+     "search": "/session.md 검색 → L821 AI의 03 수정 제안(임의 값 포함)에 대해 L826 사용자가 결정함",
+     "nearest_precedent": 821
+    }
+   ],
+   "others": [
+    {
+     "actor": "AI",
+     "text": "AI가 01~03 문서에서 임의로 정한 값 36개를 모아 00_팀_결정_사항.md를 생성하고, 본문 해당 위치에 〔D-01〕~〔D-36〕 태그를 반영한 뒤 완료를 보고함.",
+     "evidence": [
+      830,
+      854,
+      874,
+      906
+     ]
+    }
+   ],
+   "changes": [],
+   "question": null
+  }
+ },
+ {
+  "line": 1473,
+  "note": 2,
+  "proposal_id": null,
+  "proposal": {
+   "action": "hold",
+   "reason": "단계 상한 초과",
+   "title": null,
+   "mine": [],
+   "others": [],
+   "changes": [],
+   "question": null
+  }
+ },
+ {
+  "line": 1616,
+  "note": 3,
+  "proposal_id": null,
+  "proposal": {
+   "action": "hold",
+   "reason": "단계 상한 초과",
+   "title": null,
+   "mine": [],
+   "others": [],
+   "changes": [],
+   "question": null
+  }
+ },
+ {
+  "line": 1805,
+  "note": 3,
+  "proposal_id": 2,
+  "proposal": {
+   "action": "propose_update",
+   "reason": "팀 결정 사항 문서에서 프로젝트 운영 항목을 제외하고 제품 판단 중심으로 재구성한 후, 사용자의 지시에 따라 Operis를 실행이 아닌 방법 제안 도구로 재정의하고 결정 항목들을 AI 검토안으로 확정하여 전체 기획 문서에 반영을 완료함.",
+   "title": "AI 임의 작성값을 팀 결정 사항 문서로 분리 및 본문 태그 연결",
+   "mine": [
+    {
+     "judgment": "결정",
+     "text": "팀 결정 사항에서 역할과 일정 등 운영 항목을 빼고 프로덕트적으로 중요한 것만 남기기로 정했다.",
+     "evidence": [
+      1571
+     ],
+     "options_ref": 1566,
+     "search": "'역할 일정' 검색 → L1566 AI가 역할·일정 및 제품 판단 항목을 함께 제시함",
+     "nearest_precedent": 1566
+    },
+    {
+     "judgment": "결정",
+     "text": "Operis를 실행이 아닌 방법 제안 도구로 정의하고, AI에게 결정 항목들을 어느 정도 검토해서 정해 달라고 맡겼다.",
+     "evidence": [
+      1621
+     ],
+     "options_ref": 1616,
+     "search": "'실행' 검색 → L1616 AI가 기록 정책 및 회의 안건 11개를 제시함",
+     "nearest_precedent": 1616
+    }
+   ],
+   "others": [
+    {
+     "actor": "AI",
+     "text": "AI가 팀 결정 사항에서 프로젝트 운영 항목 7개를 제외하고 제품 기능별 8개 묶음으로 재정리하여 보고함.",
+     "evidence": [
+      1575,
+      1610,
+      1616
+     ]
+    },
+    {
+     "actor": "AI",
+     "text": "AI가 Operis를 방법 제안 도구로 전제하여 01~06 기획 문서 전반의 기록·근거 정책을 수정하고, 결정 사항을 검토안으로 채워 반영을 완료함.",
+     "evidence": [
+      1625,
+      1805
+     ]
+    }
+   ],
+   "changes": [],
+   "question": null
+  }
+ }
+]

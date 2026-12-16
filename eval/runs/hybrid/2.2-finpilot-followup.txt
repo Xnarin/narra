@@ -1,0 +1,13 @@
+
+======== 2.2-finpilot-followup
+L2511 turn_end: 메모 0개, 닫을 준비 0개
+L2554 turn_end: 메모 0개, 닫을 준비 0개
+L2609 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 후속 질문 이어받기 실패 원인 조사 및 수정 (도구 10회)
+  O 수용 AI가 우선순위를 매긴 남은 과제 4개 중 1순위 항목의 조사를 요청했다
+
+사례 | 시점 | 제안 | 정답 | 사용자 주장 맞힘 | 부풀린 귀속 | 근거 오류
+2.2-finpilot-followup | 2599 | hold | hold | - | - | -
+2.2-finpilot-followup | 2609 | propose_new | propose_new | 1/1 | 0 | 0
+
+정답 시점 밖에서 검토함에 올라간 제안 0건 (불필요한 제안 후보, 사람이 확인)

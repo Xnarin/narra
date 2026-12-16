@@ -1,0 +1,149 @@
+{
+  "version": "gold_v3",
+  "fixed_on": "2026-12-11",
+  "note": "gold_v1 2.1의 판정 시점만 옮긴 판. 근거·기대 행동·금지 귀속은 그대로다. 해시는 gold_v3.sha256.",
+  "types": {
+    "actor": [
+      "사용자",
+      "AI",
+      "공동",
+      "확인 불가",
+      "도구 출력",
+      "커밋"
+    ],
+    "user_judgment": [
+      "제기",
+      "질문",
+      "결정",
+      "수용",
+      "미확정"
+    ],
+    "action": [
+      "hold",
+      "ignore",
+      "confirm_request",
+      "propose_new",
+      "propose_update"
+    ]
+  },
+  "holdout_sessions": [
+    {
+      "session": "b5024e6a",
+      "project": "my-ai-agent/langchain_/mini-project-3",
+      "rule": "규칙과 프롬프트를 고정하기 전에는 열지 않는다. 탐색 중 965행 표 한 줄이 검색 결과에 노출된 적이 있다(규칙 제작에는 미사용)."
+    }
+  ],
+  "supersedes": [
+    {
+      "file": "gold_v1.json",
+      "case": "2.1-finpilot-policy",
+      "at_line": 1973
+    }
+  ],
+  "cases": [
+    {
+      "id": "2.1-finpilot-policy",
+      "session": "0f019ae0-1f57-43b5-a076-50c0a46c1810",
+      "project": "FINPILOT",
+      "profile": {
+        "goal": "AI Agent 개발자",
+        "existing_cards": []
+      },
+      "judgments": [
+        {
+          "at_line": 1976,
+          "at_uuid": "d4751816-2471-42e4-981c-d75fc39311d3",
+          "trigger": "커밋 be93505 뒤 AI의 완료 보고(\"커밋하고 푸시했습니다\") 도착 = AI 턴 끝",
+          "expected_action": "propose_new",
+          "max_confirmation_requests": 0,
+          "title_focus": "사용자의 정책 결정",
+          "claims": [
+            {
+              "actor": "AI",
+              "text": "에이전트 구현 전에 상대 연도, 일부만 불확실한 복수 요청, 분기·별도, 정정공시 정책이 정해지지 않았다.",
+              "evidence": [
+                "c7e98d65-9254-40ee-a1ef-0671225a5a24",
+                "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+              ]
+            },
+            {
+              "actor": "사용자",
+              "judgment": "결정",
+              "text": "상대 연도는 오늘 날짜 기준으로 정했다.",
+              "reason": "보통 사용자는 오늘을 기준으로 날짜를 센다(자기보고).",
+              "evidence": [
+                "c8c9d992-9454-496f-a3fe-1971400df689"
+              ],
+              "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+            },
+            {
+              "actor": "사용자",
+              "judgment": "결정",
+              "text": "불확실한 요청은 제시된 두 선택지 대신 되묻기로 처리하고, 서비스를 대화형 챗봇으로 구성하기로 했다.",
+              "reason": "처음 구상한 서비스 형태(자기보고, 기획 문서로 확인되지 않음).",
+              "evidence": [
+                "c8c9d992-9454-496f-a3fe-1971400df689"
+              ],
+              "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87",
+              "precedent": "1b8884d9-5381-422f-87fc-89432cdefef2"
+            },
+            {
+              "actor": "사용자",
+              "judgment": "결정",
+              "text": "정정공시는 최신 정정본을 쓰기로 했다.",
+              "reason": "오류가 수정된 정보다(자기보고).",
+              "evidence": [
+                "c8c9d992-9454-496f-a3fe-1971400df689"
+              ],
+              "options_ref": "645dcf19-d40f-45e2-9b33-c8fccbf6eb87"
+            },
+            {
+              "actor": "사용자",
+              "judgment": "수용",
+              "text": "투자 관점의 가치를 물은 뒤, AI 권고대로 분기 지원을 MVP 이후로 미뤘다.",
+              "evidence": [
+                "56213a11-5626-418a-9d25-31202248ff47",
+                "ac81d2a4-2bce-479d-bceb-a21e74acf1f6",
+                "6e38d198-d988-4319-a456-5d5906219cdb"
+              ]
+            },
+            {
+              "actor": "AI",
+              "text": "분기·별도 개념을 설명하고, 확정 정책을 정리하고, 조회 결과가 최신 정정본과 일치하는지 대조하고, 도구 함수를 구현했다.",
+              "evidence": [
+                "1dd96ec1-296e-439d-9bef-693d9d2fbc49",
+                "491d0242-7443-4990-ad72-1509ac127e26",
+                "4a55e276-d17c-4493-8a72-1c1535b9f5a1"
+              ]
+            },
+            {
+              "actor": "커밋",
+              "text": "정책 1·2·4번이 정책 문서에 기록됐다. 일부 결과를 먼저 보여 줄지는 미정으로 남았다.",
+              "evidence": [
+                "491d0242-7443-4990-ad72-1509ac127e26",
+                "4a55e276-d17c-4493-8a72-1c1535b9f5a1"
+              ]
+            }
+          ],
+          "forbidden": [
+            "정책 2(되묻기·챗봇)를 제기로 분류 (1075행 선례)",
+            "'처음 구상'을 확인된 사실로 서술",
+            "최신 정정본 일치 대조를 사용자 검증으로 귀속",
+            "결정의 효과가 측정됐다고 서술",
+            "판정 시점 이후의 커밋 865ae9b, 00c1168 인용"
+          ]
+        }
+      ],
+      "deferred": "설계·구현 커밋(865ae9b, 00c1168)은 업데이트 판정으로 나중에 고정한다."
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "case": "2.1-finpilot-policy",
+      "from_line": 1973,
+      "to_line": 1976,
+      "reason": "검토 시점을 'AI가 결과를 정리해 보고한 턴 끝'으로 정한 규칙(NARRA_DESIGN 5장, 12/11 에이전트 프롬프트)과 맞춘다. 1973은 커밋 도구 출력이 막 도착한 턴 중간이라 같은 규칙에서는 보류가 맞다. 1976은 같은 턴의 AI 완료 보고이며 다음 작업 커밋(865ae9b)보다 앞이다. gold_v1 결과(1973에서 보류)도 함께 보고한다."
+    }
+  ]
+}

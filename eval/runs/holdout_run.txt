@@ -1,0 +1,20 @@
+b5024e6a: 기록 1126행, 지난번 0행까지 처리, 새 후보 16개
+L162 turn_end: 메모 0개, 닫을 준비 0개
+L237 turn_end: 메모 0개, 닫을 준비 0개
+L249 turn_end: 메모 0개, 닫을 준비 0개
+L318 turn_end: 메모 1개, 닫을 준비 0개
+L342 turn_end: 메모 1개, 닫을 준비 1개
+   메모 1 → propose_new 계좌 조회 및 즉시이체 흐름도와 State·분기 조건 초안 설계 (도구 13회)
+L359 turn_end: 메모 0개, 닫을 준비 0개
+L449 turn_end: 메모 0개, 닫을 준비 0개
+L465 turn_end: 메모 0개, 닫을 준비 0개
+L523 turn_end: 메모 0개, 닫을 준비 0개
+L581 turn_end: 메모 1개, 닫을 준비 0개
+L647 turn_end: 메모 0개, 닫을 준비 0개
+L725 turn_end: 메모 0개, 닫을 준비 0개
+L796 turn_end: 메모 0개, 닫을 준비 0개
+L872 turn_end: 메모 0개, 닫을 준비 0개
+L916 turn_end: 메모 0개, 닫을 준비 0개
+L1126 turn_end: 메모 1개, 닫을 준비 1개
+   메모 2 → propose_new 30번 평가 노트북 실습에 mini-project-3 trajectory 평가 코드 구현 (도구 17회)
+끝. 새 제안 2건 (438초). 화면: python -m narra web --db eval/holdout.db

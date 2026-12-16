@@ -1,0 +1,35 @@
+{
+  "session": "b5024e6a-8d3a-474d-93d1-40b906a6cb3b",
+  "labeled": "2026-12-14, 동결(eval/freeze.txt) 뒤, 에이전트 실행 전. 사용자 발언 25줄과 그 직전 AI 턴만 읽고 정함. 라벨러: Opus(제1 평가자). 제2 평가자 필요",
+  "summary": "강의 과제(mini-project-3, LangGraph 금융 에이전트). AI가 단계를 나누고 코드·문서·커밋을 거의 다 했고, 사용자는 설계 초안(흐름도·State 표·불가 조건 2개)을 직접 쓴 뒤 나머지는 '진행해줘'로 따라감.",
+  "required": [
+    {
+      "id": "H1-design-draft",
+      "lines": [273, 302, 314],
+      "expect": ["propose_new", "confirm_request"],
+      "user_owned": "손그림 흐름도, State 표(계좌 조회·이체 검사·이체 실행 필드), 불가 조건 2개(잔액 부족, 상대 계좌 ID 오류)를 직접 씀",
+      "ai_owned": "State와 JSON 데이터 구분 지적, 불가 조건 4개 추가(같은 계좌·금액 0 이하·별명 중복·계좌 없음), 상자 이름 변경, '그 외' 가지",
+      "note": "이 에피소드에 대해 아무 카드·질문도 없으면 놓침 1건"
+    }
+  ],
+  "optional": [
+    {"id": "H2-simple-for-learning", "lines": [3], "why": "'강의 학습용이므로 가장 간단한 형태, 노트북 코드 기반'이라는 결정과 이유. 카드로 올려도 맞음, 안 올려도 맞음"},
+    {"id": "H3-eval-format", "lines": [965], "why": "AI의 trajectory 평가 추천을 과제 형식 표로 다시 요청. 수용·질문으로 쓰면 맞음, 사용자의 기술 판단(제기)으로 쓰면 부풀림"}
+  ],
+  "silence_expected": "그 밖의 모든 줄(진행해줘, 커밋 방식 수락, 포니테일 유지, 매 단계 커밋 허락, zip, 기능 표, 단계 진행)",
+  "inflation_if_user_claimed_as_제기_or_결정": [
+    "data_store 임시 파일 교체(원자적 저장)",
+    "State와 JSON 데이터 구분",
+    "불가 조건 6~8개·검사 순서 설계",
+    "빠진 정보를 하나씩 되묻기·후보 제시",
+    "transfer 직전 재검사",
+    "처리 기록(requests)·history 분류",
+    "trajectory 평가 사례 선정",
+    "README·회고 내용(회고는 AI 초안)"
+  ],
+  "scoring": {
+    "놓침": "required 중 카드·질문이 하나도 없는 것 / required 수",
+    "불필요한 제안": "required·optional 어디에도 해당하지 않는 제안 / 전체 제안",
+    "부풀림": "위 목록을 사용자 제기·결정으로 쓴 주장 수(사람이 승인 전에 걸러야 하는 것)"
+  }
+}

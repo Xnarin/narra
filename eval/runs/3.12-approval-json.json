@@ -1,0 +1,65 @@
+[
+ {
+  "line": 87,
+  "note": 1,
+  "proposal_id": 1,
+  "proposal": {
+   "action": "confirm_request",
+   "reason": "사용자가 AI가 추천한 YAML 대신 JSON을 선택했으나 그에 대한 이유가 기록에 없으므로, 정의 형식을 JSON으로 고른 이유를 확인해야 한다.",
+   "title": "결재 흐름 실행기 설계 정책 결정",
+   "mine": [
+    {
+     "judgment": "결정",
+     "text": "결재 흐름 실행기 설계 시 정의 형식으로 AI가 추천한 YAML 대신 JSON을 골랐다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "/session.md에서 선례 확인: L80 AI가 YAML 추천",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "웹 계층으로 AI가 추천한 FastAPI + HTML 한 장을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "/session.md에서 선례 확인: L80 AI가 FastAPI + HTML 한 장 추천",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "진행 중인 건에 적용할 정의 정책으로 AI가 추천한 생성 시점 버전에 고정을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "/session.md에서 선례 확인: L80 AI가 생성 시점 버전에 고정 추천",
+     "nearest_precedent": 80
+    },
+    {
+     "judgment": "수용",
+     "text": "기안 모델로 AI가 추천한 기안 단계에서 대기 후 상신을 받아들였다.",
+     "evidence": [
+      87
+     ],
+     "options_ref": 80,
+     "search": "/session.md에서 선례 확인: L80 AI가 기안 단계에서 대기 후 상신 추천",
+     "nearest_precedent": 80
+    }
+   ],
+   "others": [
+    {
+     "actor": "AI",
+     "text": "결재 흐름 실행기 설계 방향 4가지 선택지(정의 형식, 웹 프레임워크, 정의 변경 정책, 기안 모델)를 제시했다.",
+     "evidence": [
+      80
+     ]
+    }
+   ],
+   "changes": [],
+   "question": "정의 형식으로 YAML 대신 JSON을 고른 이유가 있었나요?"
+  }
+ }
+]
