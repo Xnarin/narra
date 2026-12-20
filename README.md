@@ -9,8 +9,9 @@ LangChain KR × AIFactory Deep Agents 해커톤 출품작.
 ```bash
 git clone https://github.com/Xnarin/narra.git && cd narra
 python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt      # macOS/Linux: .venv/bin/pip
-cp .env.example .env                                # GEMINI_API_KEY 채우기
+.venv\Scripts\activate                              # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env                                # GEMINI_API_KEY 채우기 (Windows: copy)
 python -m narra demo                                # http://127.0.0.1:8765
 ```
 

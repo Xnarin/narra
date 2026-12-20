@@ -1,0 +1,16 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>장면 1</title>
+<link rel=stylesheet href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>body{margin:0;background:#fafaf9;color:#1c1917;font:18px/1.6 Pretendard,sans-serif}
+.w{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:40px;height:100vh;box-sizing:border-box}
+.p{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:26px 30px;overflow:auto}
+.k{font-size:14px;color:#78716c;margin-bottom:14px} .q{font-size:27px;line-height:1.55;font-weight:600}
+.ln{margin:0 0 18px} .who{font-size:14px;color:#78716c;margin-bottom:4px} .user{font-size:24px;font-weight:600}
+.ai{font-size:16.5px;color:#44403c} h4{margin:8px 0 0;font-size:16.5px}
+u{text-decoration:none;border-bottom:4px solid;padding-bottom:1px} .a{border-color:#f59e0b} .b{border-color:#3b82f6} .c{border-color:#10b981}
+.n{font-size:13px;color:#a8a29e;margin-top:18px}</style>
+<div class=w><div class=p><div class=k>같은 모델(Gemini 2.5 Pro)에 "내가 한 판단만 정리해 줘" · 실제 출력</div>
+<div class=q>“<u class=a>무활동 자동 로그아웃</u>과 <u class=c>짧은 세션 만료</u>, <u class=b>PIN</u> 간편 재로그인이라는 금융 앱의 특성을 고려해 refresh token의 필요성을 재검토했습니다.”</div><div class=n>근거로 댄 행: L553 · eval/baseline/bank-clone.json 그대로</div></div>
+<div class=p><div class=k>원문 (bank-clone 세션, 마스킹)</div>
+<div class=ln><div class=who>L553 · 사용자</div><div class=user>refresh_tokens이 꼭 필요하니?</div></div>
+<div class=ln><div class=who>L557 · AI</div><div class=ai>꼭 필요하지는 않아요. 이 기획서 범위라면 빼도 돼요.<h4>없어도 되는 이유</h4>기획서가 로그인 유지에 요구하는 건 두 가지예요.<br>- <b>A2.3 수동 로그아웃</b>: 프론트가 저장해 둔 토큰을 지우면 돼요.<br>- <b>A2.3 <u class=a>무활동 자동 로그아웃</u></b>: access token <u class=c>유효시간을 짧게</u>(예: 10~15분) 두고, 프론트 타이머로 로그아웃시키면 돼요.<br><br>refresh token은 &quot;토큰이 만료돼도 다시 로그인하지 않고 세션을 이어가게&quot; 하는 장치예요. 그런데 은행 앱은 원래 무활동이면 로그아웃시키는 게 정상이고, 다시 들어올 때는 <u class=b>PIN 6자리(A2.1)</u>로 빠르게 로그인하면 돼요. 그래서 이 앱에서는 refresh token이 할 일이 거의 없어요.<br>…</div></div>
+<div class=ln><div class=who>L566 · 사용자</div><div class=user>refresh_tokens 테이블 그냥 빼주세요</div></div></div></div></html>
