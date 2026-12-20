@@ -15,6 +15,8 @@ cp .env.example .env                                # GEMINI_API_KEY 채우기 (
 python -m narra demo                                # http://127.0.0.1:8765
 ```
 
+**모델**: 2026-12-21 기준 새로 만든 API 키에서는 Gemini 2.5 Pro·Flash를 쓸 수 없다(404 "no longer available to new users"). 그때는 `.env`에 `NARRA_MODEL=google_genai:gemini-3-flash-preview`와 `NARRA_FAST_MODEL=google_genai:gemini-3-flash-preview`를 넣는다. 평가 숫자는 모두 2.5 Pro로 낸 것이고, 다른 모델의 결과는 다를 수 있다. 시연 영상의 찾아오기·묻기 장면은 이 설정으로 찍었다.
+
 `demo`는 미리 만들어 둔 예시 서랍(`sample_data/demo.db`)을 새로 복사해 연다. 모델 호출 없이 바로 뜬다.
 예시 세션 3개(`sample_data/sessions/`)는 실제 기록에서 필요한 행까지만 잘라 마스킹한 것이다(이메일, 키, 로컬 경로의 사용자 이름, 사람 이름). 원래 행 번호를 그대로 유지해서 카드의 근거 행이 원문과 같은 곳을 가리킨다.
 

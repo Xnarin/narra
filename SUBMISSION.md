@@ -255,7 +255,7 @@ copy .env.example .env                           # macOS/Linux: cp. GEMINI_API_K
 python -m narra demo                             # http://127.0.0.1:8765
 ```
 
-Python 3.11 이상(deepagents 요구 조건, 3.14에서 시험함). `demo`는 저장소에 든 예시 서랍(`sample_data/demo.db`)을 새로 복사해 연다. 화면만 볼 때는 모델 호출이 없고, 찾아오기·묻기·이어 붙이기에서만 API 키를 쓴다.
+Python 3.11 이상(deepagents 요구 조건, 3.14에서 시험함). 2026-12-21 기준 새로 만든 API 키에서는 Gemini 2.5 Pro·Flash를 쓸 수 없다(404 "no longer available to new users"). 그때는 `.env`에 `NARRA_MODEL=google_genai:gemini-3-flash-preview`와 `NARRA_FAST_MODEL=google_genai:gemini-3-flash-preview`를 넣는다. 평가 숫자는 모두 2.5 Pro로 낸 것이고, 다른 모델의 결과는 다를 수 있다. 시연 영상의 찾아오기·묻기 장면은 이 설정으로 찍었다. `demo`는 저장소에 든 예시 서랍(`sample_data/demo.db`)을 새로 복사해 연다. 화면만 볼 때는 모델 호출이 없고, 찾아오기·묻기·이어 붙이기에서만 API 키를 쓴다.
 
 1. 첫 화면 '내 서랍' → 왼쪽 '저녁 검토함'에서 카드 승인·거절(원문과 다른 문장은 '이 문장 빼기')
 2. 세 번째 장(Operis 906행)에서 '더 읽고 고친 판단' 확인
